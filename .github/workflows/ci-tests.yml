@@ -34,6 +34,15 @@ jobs:
           --settings tests/coverletArgs.runsettings
           --verbosity minimal
 
+      - name: Run subtitle and playlist tests (verbose)
+        run: >
+          dotnet test tests/Jellyfin.Server.Implementations.Tests/Jellyfin.Server.Implementations.Tests.csproj
+          --configuration Release
+          --no-build
+          --no-restore
+          --filter "FullyQualifiedName~MediaStreamSelectorTests|FullyQualifiedName~PlaylistManagerTests"
+          --logger "console;verbosity=detailed"
+
       - name: Merge code coverage results
         uses: danielpalme/ReportGenerator-GitHub-Action@a003c8fb9ac008fd0fffd5faa4f7d3ecb52e0675 # v5.5.7
         with:
